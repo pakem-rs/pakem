@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Official starter template for Pakem Framework applications.</strong><br>
-  <em>Look like Laravel, Run at Rust Speed. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan Rust.</em>
+  <em>Productivity · Performance · Safety · Simplicity. Menenun mahakarya perangkat lunak modern dengan ketelitian canting dan kekuatan pakem berkecepatan Rust.</em>
 </p>
 
 <p align="center">

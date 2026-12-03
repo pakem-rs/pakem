@@ -250,7 +250,7 @@
         <div class="philosophy">
             <h2>The Pakem Philosophy</h2>
             <p>
-                Pakem was born out of a desire to bring the elegant, rapid-development experience of frameworks like Laravel and Rails directly to the ultra-efficient, safe world of Rust.
+                Pakem was born out of a desire to bring high-productivity web ergonomics directly to the ultra-efficient, safe world of native Rust — uniting Productivity, Performance, Safety, and Simplicity.
             </p>
             <p>
                 We believe developers shouldn't have to choose between speed of development and execution performance. Pakem combines ergonomic MVC architecture with Rust's uncompromising safety and performance.

@@ -6,6 +6,15 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.2.3] - 2026-12-03
+
+### 🚀 Sinkronisasi `pakem v1.2.3`, Konfigurasi `.env` & Filosofi PAKEM
+- **Upgrade Core & Edition**: Memperbarui `pakem = "1.2.3"`, `version = "1.2.3"`, serta Rust `edition = "2024"`.
+- **Sinkronisasi `.env.example` & `.gitignore`**: Menambahkan `APP_TIMEZONE=Asia/Jakarta`, `APP_LOCALE=id`, `AUTH_TRI_LAYER=false` (default full Bcrypt), `AUTH_BCRYPT_COST=12`, dan `FILESYSTEM_DISK=local`, serta mengabaikan `public/storage` dan `.env.*` (kecuali `.env.example`) di `.gitignore`.
+- **Penyelarasan Filosofi PAKEM**: Memperbarui `README.md`, `WelcomeController` (versi `1.2.3`), `User` model, serta template view (`welcome.blade.rs`, `about.blade.rs`, `home/*`, `aurora/layouts/guest.blade.rs`) ke filosofi **PAKEM (*Productivity · Performance · Safety · Simplicity*)**.
+
+---
+
 ## [1.0.6] - 2026-11-28
 
 ### 📦 Sinkronisasi `pakem v1.0.6`
