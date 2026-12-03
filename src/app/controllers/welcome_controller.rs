@@ -4,8 +4,8 @@ use serde_json::json;
 //                        WELCOME CONTROLLER
 // Controller halaman utama aplikasi Pakem.
 // Mendukung Dual-Mode Response:
-// 1. Browser Request (Accept: text/html) -> Mengembalikan Dashboard HTML modern ala Laravel.
-// 2. API / cURL Request (Accept: application/json atau ?format=json) -> Mengembalikan JSON ala Lumen!
+// 1. Browser Request (Accept: text/html) -> Mengembalikan Dashboard HTML modern Pakem.
+// 2. API / cURL Request (Accept: application/json atau ?format=json) -> Mengembalikan JSON API.
 
 pub struct WelcomeController;
 
@@ -22,7 +22,7 @@ impl WelcomeController {
         };
 
         // 1. Jika request meminta JSON (via Header Accept: application/json atau ?format=json)
-        // Mengembalikan spesifikasi framework ala Lumen microframework!
+        // Mengembalikan spesifikasi framework dalam format JSON!
         let wants_json = req.wants_json() 
             || req.header("accept").map(|a| a.contains("json")).unwrap_or(false);
 
@@ -30,7 +30,7 @@ impl WelcomeController {
             return req.json(json!({
                 "name": "Pakem Framework",
                 "tagline": "The High-Performance Rust Backend for Modern APIs",
-                "version": "1.0.6",
+                "version": "1.2.3",
                 "rust_edition": "2024",
                 "engine": "Axum 0.8 + Tokio Async",
                 "environment": "local",
@@ -50,9 +50,9 @@ impl WelcomeController {
 
         // 2. Jika diakses via Web Browser biasa, render Blade HTML Dashboard
         req.view("welcome")
-            .with("title", "Pakem Framework - Look like Laravel, Run at Rust Speed")
+            .with("title", "Pakem Framework — Productivity · Performance · Safety · Simplicity")
             .with("app_name", "Pakem Framework")
-            .with("version", "1.0.6")
+            .with("version", "1.2.3")
             .with("rust_edition", "2024")
             .with("db_driver", db_info.0)
             .with("db_status", db_info.1)

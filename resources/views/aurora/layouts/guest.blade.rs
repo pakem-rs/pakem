@@ -27,7 +27,7 @@
             </div>
         </a>
         <div class="text-sm text-slate-400">
-            <span class="hidden sm:inline">Look like Laravel, Run at Rust Speed.</span>
+            <span class="hidden sm:inline">Productivity · Performance · Safety · Simplicity.</span>
         </div>
     </header>
 

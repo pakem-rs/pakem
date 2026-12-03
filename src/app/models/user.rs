@@ -4,7 +4,7 @@ use sqlx::FromRow;
 use pakem::prelude::*;
 
 //                            USER MODEL
-// Di Laravel, ini adalah class Eloquent (`User extends Model`).
+// Definisi entitas tabel `users` berbasis struct Rust native.
 // Cukup tambahkan `#[derive(PakemModel)]` untuk mendapatkan fungsi CRUD otomatis:
 // `User::find(id)`, `User::all()`, dll.
 #[derive(Debug, Serialize, Deserialize, FromRow, Clone, Default, PakemModel)]

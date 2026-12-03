@@ -138,7 +138,7 @@
                     <span>🎨</span>
                 </div>
                 <h5 class="fw-bold">Elegant Syntax</h5>
-                <p class="text-muted mb-0">A Laravel-inspired developer experience in Rust. Simple, expressive, and highly productive.</p>
+                <p class="text-muted mb-0">A native Rust developer experience built on Productivity, Performance, Safety, and Simplicity.</p>
             </div>
         </div>
     </div>

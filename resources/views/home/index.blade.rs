@@ -26,7 +26,7 @@
         <div class="col d-flex align-items-start">
             <div>
                 <h3 class="fs-4 fw-bold">🎨 Beautiful Syntax</h3>
-                <p>Syntax yang bersih dan terinspirasi dari Laravel, memudahkan developer untuk fokus pada fitur.</p>
+                <p>Syntax yang bersih, konsisten, dan ekspresif, memudahkan developer untuk fokus pada fitur.</p>
             </div>
         </div>
         <div class="col d-flex align-items-start">
