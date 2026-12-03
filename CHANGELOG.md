@@ -6,6 +6,14 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.2.4] - 2026-12-03
+
+### 🛡️ Mini System & WAF Monitor Widget + `pakem v1.2.4`
+- **Mini System & WAF Monitor di Welcome Page**: Menambahkan widget live **System Health & Mini WAF Monitor** (`/_pakem/monitor`) pada [welcome.blade.rs](resources/views/welcome.blade.rs) yang menampilkan CPU %, System RAM, App RSS, status Integrity Guard, dan kontrol mode WAF (`Monitor` / `Block (403)` / `Blokir IP`).
+- **Sinkronisasi `.env.example` & Dependensi**: Menambahkan `MONITOR_ENABLED=true`, `WAF_MODE=monitor`, `MONITOR_ROLES=developer,admin,superadmin`, serta memperbarui `pakem` ke `1.2.4` dan `WelcomeController` ke `1.2.4`.
+
+---
+
 ## [1.2.3] - 2026-12-03
 
 ### 🚀 Sinkronisasi `pakem v1.2.3`, Konfigurasi `.env` & Filosofi PAKEM
