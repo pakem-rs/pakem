@@ -22,10 +22,29 @@
 
 ## ⚡ Quick Start
 
-### 1. Jalankan Server Pengembangan
+### 1. Install Canting CLI
+```bash
+cargo install canting
+```
+*(Untuk memperbarui Canting ke versi terbaru kapan saja: `canting upgrade`)*
+
+### 2. Buat Proyek Baru atau Siapkan Environment
+```bash
+# Membuat proyek baru (otomatis generate .env, APP_KEY, JWT_SECRET, dan storage link):
+canting new my-app
+cd my-app
+```
+Atau jika Anda meng-clone repository starter ini secara langsung:
+```bash
+cp .env.example .env
+canting key:generate --jwt
+canting storage:link
+```
+
+### 3. Jalankan Server Pengembangan
 ```bash
 canting serve
-# atau dengan auto-reload:
+# atau dengan auto-reload saat file berubah:
 canting watch
 ```
 Kunjungi aplikasi di browser 👉 **http://127.0.0.1:8000** 🎉
@@ -33,17 +52,44 @@ Kunjungi aplikasi di browser 👉 **http://127.0.0.1:8000** 🎉
 ---
 
 ## 🛠️ Perintah CLI Canting
+
+### Project, Server & Dependencies
+- `canting new <Name> [--db sqlite|postgres|mysql|all]` — Membuat proyek Pakem baru lengkap dengan `.env`, `APP_KEY`, `JWT_SECRET`, dan symlink storage
+- `canting serve` — Menjalankan server aplikasi (`cargo run`)
+- `canting watch` — Menjalankan server dengan auto-reload saat kode berubah
+- `canting tinker` — Terminal REPL interaktif untuk model, hash, dan query database
+- `canting clean [--full]` — Membersihkan artifak build & cache yang tidak terpakai
+- `canting update [--pakem-only]` — Memperbarui dependensi proyek (`Cargo.lock`)
+- `canting upgrade` — Memperbarui toolchain CLI `canting` ke versi terbaru
+
+### Scaffolding & Code Generators
 - `canting make:controller <Name>` — Membuat Controller baru
-- `canting make:model <Name>` — Membuat Model ORM & Berkas Migrasi
-- `canting make:crud <Name> [fields]` — Membuat fitur CRUD lengkap dalam 1 detik
-- `canting make:auth` — Membuat sistem autentikasi instan
-- `canting aurora:install` — Memasang starter kit autentikasi & dashboard **Pakem Aurora**
+- `canting make:model <Name>` — Membuat Model ORM & berkas migrasi
+- `canting make:migration <Name>` — Membuat file migrasi kosong baru
+- `canting make:crud <Name> [fields]` — Membuat fitur CRUD lengkap (Model, Controller, Migration, Views)
+- `canting make:view <Name>` — Membuat template Blade baru (`resources/views/`)
+- `canting make:factory <Name>` — Membuat Model Factory untuk seeding & testing
+- `canting make:seeder <Name>` — Membuat Database Seeder baru
+- `canting make:job <Name>` — Membuat Background Job queue baru
 - `canting make:live <Name>` — Membuat komponen reaktif Pakem Live
-- `canting key:generate` — Menghasilkan `APP_KEY` 256-bit untuk enkripsi & session
-- `canting migrate` — Menjalankan migrasi database
-- `canting tinker` — Terminal REPL interaktif model & database
-- `canting audit` — Audit keamanan dan postur konfigurasi aplikasi
-- `canting update` — Memperbarui dependensi proyek (`--pakem-only`)
+- `canting make:auth` — Membuat sistem autentikasi instan (Register & Login)
+- `canting aurora:install` — Memasang starter kit autentikasi & dashboard **Pakem Aurora**
+
+### Database, Queue & Storage
+- `canting migrate` — Menjalankan seluruh migrasi database yang tertunda
+- `canting migrate:rollback` — Membatalkan migrasi database terakhir
+- `canting migrate:status` — Menampilkan status masing-masing migrasi (`Ran` / `Pending`)
+- `canting db:seed [--class UserSeeder]` — Mengisi data awal database via Seeder
+- `canting queue:work` — Memproses antrean background job
+- `canting storage:link` — Menghubungkan `public/storage` ke `storage/app/public` agar upload dapat diakses publik
+
+### Security, AI & Deployment
+- `canting key:generate [--jwt] [--show] [--force]` — Menghasilkan `APP_KEY` (dan opsional `JWT_SECRET`) 256-bit di `.env`
+- `canting audit` — Audit keamanan, secret `.env`, dan konfigurasi produksi (Pakem Shield)
+- `canting make:ai-context` — Membuat/menyegarkan konteks AI Agent (`AGENTS.md`, `.cursorrules`, `CLAUDE.md`)
+- `canting make:ai-skill <Name>` — Membuat stub AI Skill & Tool Calling
+- `canting clone:db [--with-controllers] [--with-factories]` — Reverse-engineering database yang sudah ada menjadi Model, Relasi & Migrasi Pakem
+- `canting deploy:init [name] [--port 8000]` — Menghasilkan template deployment VPS internal (`systemd`, `nginx.conf`, `deploy.sh`, `.env.production.example`)
 
 ---
 
