@@ -11,7 +11,7 @@ pub struct WelcomeController;
 
 impl WelcomeController {
     /// Halaman Utama ("/") - Dual Mode Response
-    pub async fn index(req: Request) -> impl IntoResponse {
+    pub async fn index(req: Request) -> PakemResult {
         // Cek informasi koneksi database aktif
         let db_info = if let Some(pool) = &req.state.db {
             let driver = format!("{:?}", pool.kind);
@@ -23,8 +23,11 @@ impl WelcomeController {
 
         // 1. Jika request meminta JSON (via Header Accept: application/json atau ?format=json)
         // Mengembalikan spesifikasi framework dalam format JSON!
-        let wants_json = req.wants_json() 
-            || req.header("accept").map(|a| a.contains("json")).unwrap_or(false);
+        let wants_json = req.wants_json()
+            || req
+                .header("accept")
+                .map(|a| a.contains("json"))
+                .unwrap_or(false);
 
         if wants_json {
             return req.json(json!({
@@ -45,38 +48,38 @@ impl WelcomeController {
                     "api_index": "/api",
                     "api_health": "/api/health"
                 }
-            })).into_response();
+            }));
         }
 
         // 2. Jika diakses via Web Browser biasa, render Blade HTML Dashboard
         req.view("welcome")
-            .with("title", "Pakem Framework — Productivity · Performance · Safety · Simplicity")
+            .with(
+                "title",
+                "Pakem Framework — Productivity · Performance · Safety · Simplicity",
+            )
             .with("app_name", "Pakem Framework")
             .with("version", "1.2.4")
             .with("rust_edition", "2024")
             .with("db_driver", db_info.0)
             .with("db_status", db_info.1)
             .with("docs_url", "https://pakem.my.id")
-            .render(req)
+            .render()
             .await
-            .into_response()
     }
 
     /// Menampilkan Halaman Login ("/login")
-    pub async fn login(req: Request) -> impl IntoResponse {
+    pub async fn login(req: Request) -> PakemResult {
         req.view("auth.login")
             .with("title", "Login - Pakem")
-            .render(req)
+            .render()
             .await
-            .into_response()
     }
 
     /// Menampilkan Halaman Register ("/register")
-    pub async fn register(req: Request) -> impl IntoResponse {
+    pub async fn register(req: Request) -> PakemResult {
         req.view("auth.register")
             .with("title", "Register - Pakem")
-            .render(req)
+            .render()
             .await
-            .into_response()
     }
 }
