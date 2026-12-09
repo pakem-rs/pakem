@@ -9,7 +9,7 @@ use pakem::prelude::*;
 #[tokio::main]
 async fn main() {
     // 1. Load configuration from .env file
-    dotenv::dotenv().ok();
+    dotenvy::dotenv().ok();
 
     // 2. Initialize the application engine with Web & API routes
     let app = Application::new()
