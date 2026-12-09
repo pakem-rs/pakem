@@ -6,6 +6,15 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.5.1] - 2026-12-09
+
+### 🚀 Kalibrasi Ekosistem `pakem v1.5.1` (`pakem-orm 0.3.1`)
+- **Upgrade Core & Dependensi**: Memperbarui `pakem = "1.5.1"` dan `version = "1.5.1"`, mengganti `dotenv` ke `dotenvy`, serta memangkas fitur default `tokio` & `axum` agar kompilasi lebih cepat dan ringan.
+- **Sinkronisasi Fitur Database**: Menghubungkan feature flags `sqlite`, `postgres`, `mysql`, dan `mssql` di `Cargo.toml` ke fitur `pakem/*`.
+- **Sinkronisasi Versi Controller**: Memperbarui `WelcomeController` ke versi `1.5.1` dengan pola penuh `PakemResult`.
+
+---
+
 ## [1.2.4] - 2026-12-03
 
 ### 🛡️ Mini System & WAF Monitor Widget + `pakem v1.2.4`
