@@ -6,6 +6,14 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.6.2] - 2026-12-11
+
+### 🔄 Kalibrasi Ekosistem `pakem v1.6.2` (`pakem-orm 0.5.0` & `pakem-derive 1.3.2`)
+- **Upgrade Core & Dependensi**: Memperbarui `pakem = "1.6.2"` dan `version = "1.6.2"` agar proyek baru langsung menggunakan `pakem-orm 0.5.0` (Phase 8: kompatibilitas skema lintas database, konsolidasi jalur native, `PoolConfig`, dan penanganan `PoolTimedOut` HTTP 503) serta `pakem-derive 1.3.2`.
+- **Sinkronisasi Versi Controller**: Memperbarui `WelcomeController` ke versi `1.6.2`.
+
+---
+
 ## [1.5.1] - 2026-12-09
 
 ### 🚀 Kalibrasi Ekosistem `pakem v1.5.1` (`pakem-orm 0.3.1`)
