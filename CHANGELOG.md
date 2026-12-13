@@ -6,6 +6,16 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.6.5] - 2026-12-14
+
+### ⚡ Optimasi Ukuran `target/` Starter (~1,26 GB) & Sinkronisasi `pakem v1.6.5`
+- **Profil Dev Ramping (`Cargo.toml`)**:
+  - Menambahkan `[profile.dev]` (`debug = "line-tables-only"`, `incremental = true`) dan `[profile.dev.package."*"]` (`opt-level = 1`, `debug = 0`) sehingga ukuran folder `target/` hasil build awal turun dari 3–8 GB menjadi ~1,26 GB.
+- **Dependensi Modular**:
+  - Mengubah `pakem` menjadi `pakem = { version = "1.6.5", default-features = false, features = ["api", "blade", "storage"] }` serta menambahkan feature opt-in `fullstack = ["pakem/fullstack"]`.
+
+---
+
 ## [1.6.2] - 2026-12-11
 
 ### 🔄 Kalibrasi Ekosistem `pakem v1.6.2` (`pakem-orm 0.5.0` & `pakem-derive 1.3.2`)
