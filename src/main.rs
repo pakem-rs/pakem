@@ -16,10 +16,14 @@ async fn main() {
         .with_web(routes::web::router())
         .with_api(routes::api::router());
 
+    let host = std::env::var("APP_HOST").unwrap_or_else(|_| "127.0.0.1".to_string());
+    let port = std::env::var("APP_PORT").unwrap_or_else(|_| "8000".to_string());
+    let bind_addr = format!("{}:{}", host, port);
+
     println!("⚡ Welcome to Pakem Framework");
-    println!("🚀 Server running at http://127.0.0.1:8000");
-    println!("📖 API Endpoints ready at http://127.0.0.1:8000/api");
+    println!("🚀 Server running at http://{}", bind_addr);
+    println!("📖 API Endpoints ready at http://{}/api", bind_addr);
 
     // 3. Launch HTTP server
-    app.serve("127.0.0.1:8000").await;
+    app.serve(&bind_addr).await;
 }
