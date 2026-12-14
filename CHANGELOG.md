@@ -6,6 +6,17 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.8.0] - 2026-12-14
+
+### 🔄 Sinkronisasi `pakem v1.8.0` (Phase 10), Desktop Entrypoint & `.env.example` Lengkap
+- **Dependensi**: Memperbarui `pakem` ke `1.8.0` (`pakem-orm 0.6.0`, `pakem-derive 1.4.0`) agar proyek starter langsung mendapatkan helper `pakem::helpers::*` (`digits`, `rupiah`, `terbilang`, `parse_date`, `date_iso`, `RowsExt`, `Number`, `Search`).
+- **Entrypoint Desktop (`src/lib.rs`) & Server Dinamis (`src/main.rs`)**:
+  - Menambahkan `create_router_and_serve` yang memanggil `Application::serve_listener` serta dukungan `APP_HOST`/`APP_PORT` pada `src/main.rs`.
+- **Kelengkapan `.env.example`**:
+  - Menambahkan `APP_HOST`, `APP_PORT`, opsi `APP_TIMEZONE`, `SESSION_LIFETIME`, `SESSION_SECURE_COOKIE`, dan `JWT_TTL`, serta mengganti label menjadi `Pakem Style`.
+
+---
+
 ## [1.6.5] - 2026-12-14
 
 ### ⚡ Optimasi Ukuran `target/` Starter (~1,26 GB) & Sinkronisasi `pakem v1.6.5`
