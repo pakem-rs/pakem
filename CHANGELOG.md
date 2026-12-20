@@ -6,6 +6,16 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.10.0] - 2026-12-21
+
+### ✨ Sinkronisasi `pakem v1.10.0` & Dukungan `canting manifest`
+- **Dependensi & Feature Opt-In (`Cargo.toml`)**:
+  - Memperbarui `pakem` ke `1.10.0` (`pakem-blade 1.4.0`, `pakem-derive 1.6.0`) serta menambahkan feature `manifest = ["pakem/manifest"]` dan `flow = ["pakem/flow"]`.
+- **CLI Hook Manifest (`src/main.rs`)**:
+  - Menambahkan dukungan flag `--manifest` (`--md`, `--pretty`, `--out <path>`) di bawah `#[cfg(feature = "manifest")]` agar `canting manifest` dapat mengekspor katalog aplikasi langsung dari proyek starter.
+
+---
+
 ## [1.8.0] - 2026-12-14
 
 ### 🔄 Sinkronisasi `pakem v1.8.0` (Phase 10), Desktop Entrypoint & `.env.example` Lengkap
