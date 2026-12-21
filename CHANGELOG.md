@@ -6,6 +6,13 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.11.1] - 2026-12-22
+
+### 🔄 Sinkronisasi `pakem v1.11.1`
+- Memperbarui dependensi `pakem` di starter `Cargo.toml` ke `1.11.1` untuk menyertakan kontrak `kind: "pakem-app-manifest"` bagi `canting doctor` dan `canting mcp`.
+
+---
+
 ## [1.10.0] - 2026-12-21
 
 ### ✨ Sinkronisasi `pakem v1.10.0` & Dukungan `canting manifest`
