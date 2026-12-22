@@ -6,6 +6,13 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.12.0] - 2026-12-23
+
+### 🔄 Sinkronisasi `pakem v1.12.0` (Phase 12)
+- Memperbarui dependensi `pakem` di starter `Cargo.toml` ke `1.12.0` untuk menyertakan `pakem::assets`, `pakem::health`, `pakem::request_id`, dan `pakem::testing` (opt-in).
+
+---
+
 ## [1.11.2] - 2026-12-22
 
 ### 🔄 Sinkronisasi `pakem v1.11.2`
