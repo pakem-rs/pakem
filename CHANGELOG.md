@@ -6,6 +6,13 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.11.2] - 2026-12-22
+
+### 🔄 Sinkronisasi `pakem v1.11.2`
+- Memperbarui dependensi `pakem` di starter `Cargo.toml` ke `1.11.2` untuk menyertakan perbaikan ekspor manifest tanpa menyalakan HTTP server (#28).
+
+---
+
 ## [1.11.1] - 2026-12-22
 
 ### 🔄 Sinkronisasi `pakem v1.11.1`
