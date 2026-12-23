@@ -8,6 +8,32 @@ use pakem::prelude::*;
 
 #[tokio::main]
 async fn main() {
+    #[cfg(feature = "manifest")]
+    {
+        let args: Vec<String> = std::env::args().collect();
+        if args.iter().any(|a| a == "--manifest") {
+            let is_md = args.iter().any(|a| a == "--md");
+            let pretty = args.iter().any(|a| a == "--pretty");
+            let out = args
+                .windows(2)
+                .find(|w| w[0] == "--out")
+                .map(|w| w[1].as_str())
+                .unwrap_or(if is_md {
+                    "pakem-manifest.md"
+                } else {
+                    "pakem-manifest.json"
+                });
+            let path = if is_md {
+                pakem::manifest::export_manifest_markdown(".", out)
+            } else {
+                pakem::manifest::export_manifest_json(".", out, pretty)
+            }
+            .expect("Gagal mengekspor pakem manifest");
+            println!("✅ Manifest diekspor ke {}", path.display());
+            return;
+        }
+    }
+
     // 1. Load configuration from .env file
     dotenvy::dotenv().ok();
 
