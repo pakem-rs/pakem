@@ -6,6 +6,14 @@ Format pencatatan mengacu pada [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## [1.17.0] - 2026-12-30
+
+### 🔄 Sinkronisasi `pakem v1.17.0` (GitHub Issue `framework#29`)
+
+- Memperbarui versi starter dan dependensi `pakem` di `Cargo.toml` ke `1.17.0` (`pakem-orm 0.9.0`, `pakem-blade 1.6.0`) untuk menyertakan `PaginationView`, negosiasi SSR partial (`is_partial()` / `fragment()` / `PAKEM_AJAX_JS`), hot-reload disk mode `Development` dengan invalidasi dependensi transitif, filter Blade `| default(...)`, serta helper `where_date_gte`/`where_date_lte`/`where_date_between`/`where_any_like`.
+
+---
+
 ## [1.12.0] - 2026-12-23
 
 ### 🔄 Sinkronisasi `pakem v1.12.0` (Phase 12)
